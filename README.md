@@ -4,17 +4,15 @@ StatHub merupakan aplikasi web berbasis Flask yang mengintegrasikan hasil **web 
 
 ---
 
-## 🌐 Demo & Repository
-
-**Website**
-
+## 🌐 Website
 https://yuliapratiwi.pythonanywhere.com
 
-> Catatan: Website di-host menggunakan PythonAnywhere Free. Beberapa fitur yang memerlukan akses ke layanan eksternal (Web API BPS dan web scraping ANTARA) memiliki keterbatasan akibat kebijakan jaringan hosting gratis.
-
-**Repository**
-
+## 📂 Repository
 https://github.com/yuliapratiwii/stathub-bps
+
+## 🎥 Demo Video
+
+https://github.com/user-attachments/assets/08547dab-e767-49f0-a29d-ea065a58d65f
 
 ---
 
