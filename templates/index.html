@@ -1,0 +1,137 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2 class="page-title">
+        📊 Dashboard
+    </h2>
+
+    <p class="page-subtitle">
+        Ringkasan informasi StatHub.
+    </p>
+
+</div>
+
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center">
+
+                <h2 class="stat-number">
+
+                    {{ total_news }}
+
+                </h2>
+
+                <p class="stat-label">
+
+                    Total Berita
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center">
+
+                <h2 class="stat-number">
+
+                    {{ total_dataset }}
+
+                </h2>
+
+                <p class="stat-label">
+
+                    Dataset BPS Lubuklinggau
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center">
+
+                {% if last_sync %}
+
+                <h5>
+
+                    {{ last_sync.sync_time.strftime('%d %B %Y') }}
+
+                </h5>
+
+                <div class="text-primary fw-bold">
+
+                    {{ last_sync.sync_time.strftime('%H:%M') }} WIB
+
+                </div>
+
+                {% else %}
+
+                -
+
+                {% endif %}
+
+                <p class="stat-label mt-2">
+
+                    Sinkronisasi Terakhir
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+
+<div class="card shadow-sm">
+
+    <div class="card-header bg-primary text-white">
+
+        📰 5 Berita Terbaru
+
+    </div>
+
+    <div class="list-group list-group-flush">
+
+    {% for item in latest_news %}
+
+    <a href="{{ item.url }}"
+       target="_blank"
+       class="list-group-item list-group-item-action d-flex justify-content-between align-items-center">
+
+        <span>{{ item.title }}</span>
+
+        <i class="bi bi-box-arrow-up-right text-primary"></i>
+
+    </a>
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

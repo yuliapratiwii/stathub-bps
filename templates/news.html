@@ -1,0 +1,271 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<!-- Header -->
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <div>
+
+        <h2 class="page-title mb-1">
+            📰 Berita 
+        </h2>
+
+        <p class="page-subtitle mb-0">
+            Sinkronisasi berita ekonomi dari ANTARA News.
+        </p>
+
+    </div>
+
+    <a href="{{ url_for('update_news') }}"
+       class="btn btn-success">
+
+        <i class="bi bi-arrow-repeat"></i>
+        Sinkronkan Berita
+
+    </a>
+
+</div>
+
+
+<!-- Statistik -->
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+
+                <h2 class="stat-number mb-2">
+                    {{ total_news }}
+                </h2>
+
+                <p class="stat-label mb-0">
+                    Total Berita
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+
+                {% if last_sync %}
+
+                    <h5 class="fw-bold mb-1">
+                        {{ last_sync.sync_time.strftime('%d %B %Y') }}
+                    </h5>
+
+                    <div class="text-primary fw-bold mb-2">
+                        {{ last_sync.sync_time.strftime('%H:%M') }} WIB
+                    </div>
+
+                {% else %}
+
+                    <h5>-</h5>
+
+                {% endif %}
+
+                <p class="stat-label mb-0">
+                    Sinkronisasi Terakhir
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="card stat-card h-100">
+
+            <div class="card-body text-center d-flex flex-column justify-content-center">
+
+                {% if last_sync %}
+
+                    <h2 class="stat-number mb-2">
+                        +{{ last_sync.new_news }}
+                    </h2>
+
+                {% else %}
+
+                    <h2 class="stat-number mb-2">
+                        0
+                    </h2>
+
+                {% endif %}
+
+                <p class="stat-label mb-0">
+                    Berita Baru
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Search -->
+<div class="card shadow-sm mb-4">
+
+    <div class="card-body">
+
+        <form method="GET" action="{{ url_for('news') }}">
+
+            <div class="input-group">
+
+                <input
+                    type="text"
+                    class="form-control"
+                    name="keyword"
+                    placeholder="Cari judul berita..."
+                    value="{{ keyword }}">
+
+                <button
+                    class="btn btn-primary"
+                    type="submit">
+
+                    <i class="bi bi-search"></i>
+                    Cari
+
+                </button>
+
+                <a
+                    href="{{ url_for('news') }}"
+                    class="btn btn-secondary">
+
+                    Reset
+
+                </a>
+
+            </div>
+
+        </form>
+
+        <small class="text-muted mt-3 d-block">
+
+            Menampilkan
+
+            <strong>{{ news_list|length }}</strong>
+
+            dari
+
+            <strong>{{ total_news }}</strong>
+
+            berita.
+
+        </small>
+
+    </div>
+
+</div>
+
+
+<!-- Tabel -->
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        <div class="table-responsive">
+
+            <table class="table table-hover align-middle">
+
+                <thead class="table-primary">
+
+                    <tr>
+
+                        <th width="70">No</th>
+
+                        <th>Judul Berita</th>
+
+                        <th width="100" class="text-center">
+                            Aksi
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                {% if news_list %}
+
+                    {% for item in news_list %}
+
+                    <tr>
+
+                        <td>{{ loop.index }}</td>
+
+                        <td class="news-title">
+
+                            {{ item.title }}
+
+                        </td>
+
+                        <td class="text-center">
+
+                            <a href="{{ item.url }}"
+                               target="_blank"
+                               class="btn btn-outline-primary btn-sm action-btn me-1"
+                               title="Buka Berita">
+
+                                <i class="bi bi-box-arrow-up-right"></i>
+
+                            </a>
+
+                            <a href="{{ url_for('delete_news', id=item.id) }}"
+                               class="btn btn-outline-danger btn-sm action-btn"
+                               title="Hapus Berita"
+                               onclick="return confirm('Yakin ingin menghapus berita ini?')">
+
+                                <i class="bi bi-trash"></i>
+
+                            </a>
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                {% else %}
+
+                    <tr>
+
+                        <td colspan="3"
+                            class="text-center py-5 text-muted">
+
+                            <i class="bi bi-search fs-2 d-block mb-2"></i>
+
+                            Tidak ada berita ditemukan.
+
+                        </td>
+
+                    </tr>
+
+                {% endif %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

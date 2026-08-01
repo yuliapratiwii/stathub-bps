@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="mb-4">
+
+    <h2>{{ detail.data.title }}</h2>
+
+    <p class="text-muted">
+
+        Update :
+        {{ detail.data.updt_date }}
+
+        |
+        Ukuran :
+        {{ detail.data.size }}
+
+    </p>
+
+    <a
+        href="{{ detail.data.excel }}"
+        class="btn btn-success"
+        target="_blank">
+
+        📥 Download Excel
+
+    </a>
+
+    <a
+        href="{{ url_for('api') }}"
+        class="btn btn-secondary">
+
+        ← Kembali
+
+    </a>
+
+</div>
+
+<div class="card shadow-sm">
+
+    <div class="card-body">
+
+        {{ detail.data.table|safe }}
+
+    </div>
+
+</div>
+
+{% endblock %}

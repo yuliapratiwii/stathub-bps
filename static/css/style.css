@@ -1,0 +1,266 @@
+/* ==========================
+   GENERAL
+========================== */
+
+body{
+    background:#f5f7fb;
+    font-family:'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.container{
+    margin-top:10px;
+    margin-bottom:10px;
+}
+
+
+/* ==========================
+   NAVBAR
+========================== */
+
+.navbar{
+    box-shadow:0 3px 12px rgba(0,0,0,.08);
+}
+
+.navbar-brand{
+    font-weight:500;
+    font-size:1.5rem;
+}
+
+.nav-link{
+    transition:.2s;
+}
+
+.nav-link:hover{
+    color:#ffffff !important;
+}
+
+
+/* ==========================
+   PAGE
+========================== */
+
+.page-title{
+    font-weight:700;
+}
+
+.page-subtitle{
+    color:#6c757d;
+}
+
+
+/* ==========================
+   CARD
+========================== */
+
+.card{
+
+    border:none;
+
+    border-radius:10px;
+
+    box-shadow:0 5px 10px rgba(0,0,0,.06);
+
+}
+
+.card-body{
+
+    padding:18px;
+
+}
+
+
+/* ==========================
+   STAT CARD
+========================== */
+
+.stat-card{
+
+    min-height:100px;
+
+    transition:.20s;
+
+}
+
+.stat-card:hover{
+
+    transform:translateY(-5px);
+
+    box-shadow:0 8px 20px rgba(0,0,0,.10);
+
+}
+
+.stat-number{
+
+    font-size:2.4rem;
+
+    font-weight:700;
+
+    color:#0d6efd;
+
+}
+
+.stat-label{
+
+    color:#6c757d;
+
+    font-size:.95rem;
+
+}
+
+
+/* ==========================
+   BUTTON
+========================== */
+
+.btn{
+
+    border-radius:8px;
+
+    transition:.2s;
+
+}
+
+.btn:hover{
+
+    transform:translateY(-2px);
+
+}
+
+
+/* ==========================
+   ACTION BUTTON
+========================== */
+
+.action-btn{
+
+    width:36px;
+
+    height:36px;
+
+    display:inline-flex;
+
+    align-items:center;
+
+    justify-content:center;
+
+    padding:0;
+
+}
+
+
+/* ==========================
+   TABLE
+========================== */
+
+.table{
+
+    margin-bottom:0;
+
+}
+
+.table thead th{
+
+    font-weight:600;
+
+    vertical-align:middle;
+
+}
+
+.table tbody td{
+
+    vertical-align:middle;
+
+}
+
+.table tbody tr{
+
+    transition:.2s;
+
+}
+
+.table tbody tr:hover{
+
+    background:#f8fbff;
+
+}
+
+
+/* ==========================
+   NEWS TITLE
+========================== */
+
+.news-title{
+
+    font-weight:500;
+
+    max-width:650px;
+
+}
+
+
+/* ==========================
+   SEARCH
+========================== */
+
+.input-group .form-control{
+
+    border-radius:8px 0 0 8px;
+
+}
+
+.input-group .btn{
+
+    border-radius:0;
+
+}
+
+.input-group .btn:last-child{
+
+    border-radius:0 8px 8px 0;
+
+}
+
+
+/* ==========================
+   ALERT
+========================== */
+
+.alert{
+
+    border-radius:12px;
+
+}
+
+
+/* ==========================
+   BADGE
+========================== */
+
+.badge{
+
+    padding:8px 14px;
+
+    font-size:.9rem;
+
+}
+
+
+/* ==========================
+   RESPONSIVE
+========================== */
+
+@media(max-width:768px){
+
+    .page-title{
+
+        font-size:1.8rem;
+
+    }
+
+    .stat-card{
+
+        margin-bottom:15px;
+
+    }
+
+}

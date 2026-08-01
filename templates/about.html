@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-sm">
+
+        <div class="card-body">
+
+            <h2>ℹ️ Tentang StatHub</h2>
+
+            <hr>
+
+            <p>
+                <strong>StatHub</strong> adalah aplikasi web yang
+                mengintegrasikan data statistik dari berbagai sumber,
+                yaitu hasil web scraping berita statistik ANTARA
+                dan Web API BPS Kota Lubuklinggau.
+            </p>
+
+            <h5>Fitur Utama</h5>
+
+            <ul>
+
+                <li>Scraping berita statistik ANTARA.</li>
+
+                <li>Manajemen berita menggunakan SQLite.</li>
+
+                <li>Pencarian berita.</li>
+
+                <li>Sinkronisasi berita.</li>
+
+                <li>Integrasi Web API BPS.</li>
+
+                <li>Melihat detail dataset statistik.</li>
+
+                <li>Download dataset Excel resmi BPS.</li>
+
+            </ul>
+
+            <hr>
+
+            <p class="text-muted mb-0">
+
+                Dibuat menggunakan
+                <strong>Python, Flask, SQLite, BeautifulSoup, Bootstrap 5,</strong>
+                dan
+                <strong>Web API BPS.</strong>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}
