@@ -81,46 +81,61 @@ StatHub
 
 ---
 
-## ⚙️ Instalasi
+## 🚀 Cara Menjalankan Aplikasi
 
-Clone repository
+### 1. Clone repository
 
 ```bash
 git clone https://github.com/yuliapratiwii/stathub-bps.git
-```
-
-Masuk ke folder project
-
-```bash
 cd stathub-bps
 ```
 
-Install dependencies
+### 2. Buat Virtual Environment
+
+Disarankan menggunakan **Python 3.13**.
+
+```bash
+py -3.13 -m venv venv
+```
+
+### 3. Aktifkan Virtual Environment
+
+Windows
+
+```bash
+venv\Scripts\activate
+```
+
+Linux/macOS
+
+```bash
+source venv/bin/activate
+```
+
+### 4. Install dependency
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Buat file `.env`
+### 5. Buat file `.env`
 
-```
+```env
 BPS_API_KEY=YOUR_BPS_API_KEY
 BPS_DOMAIN=1674
 ```
 
-Jalankan aplikasi
+### 6. Jalankan aplikasi
 
 ```bash
 python app.py
 ```
 
-Website dapat diakses melalui
+### 7. Buka browser
 
 ```
 http://127.0.0.1:5000
 ```
-
----
 
 ## 📌 Catatan
 
